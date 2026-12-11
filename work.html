@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mecca Project — Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b141a;
+      --card: #13222b;
+      --accent: #d4af37;
+      --emerald: #10b981;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #162b36 0%, var(--bg) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37, #9a7b1c);
+      color: #0b141a;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Pages / Views */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Card Styling */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 270px;
+      background: #0e1a22;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 20, 26, 0.94) 8%, transparent 58%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-overlay h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .prompt-text {
+      font-size: 15px;
+      color: #e5e7eb;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e5c349, #c49b27);
+      color: #0b141a;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    /* Payment Box */
+    .amount-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 26px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      width: 190px;
+      height: 190px;
+      margin: 10px auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .upi-chip {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .utr-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      font-size: 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .utr-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Active Dashboard Stats & Tasks */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--emerald);
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .badge-status {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">M</div>
+        <div>
+          <h1>Mecca Project</h1>
+          <span>Dashboard Portal</span>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">Step 1 of 2</div>
+    </header>
+
+    <!-- PAGE 1: WELCOME / START PAGE -->
+    <section class="page-view active" id="pageStart">
+      <div class="card">
+        <div class="hero-image-wrap">
+          <img 
+            src="mecca-project.jpg" 
+            alt="Mecca Project"
+            onerror="this.src='https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80';"
+          />
+          <div class="hero-overlay">
+            <div class="project-tag">Welcome</div>
+            <h2>Mecca Project</h2>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="prompt-text">
+            Welcome to the <strong>Mecca Project</strong> dashboard.<br />
+            Click on <strong>Start</strong> to start your work.
+          </p>
+
+          <button class="btn-primary" onclick="goToPaymentPage()">
+            ▶ Start
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PAY ₹1 TO START DASHBOARD -->
+    <section class="page-view" id="pagePayment">
+      <div class="card">
+        <div class="card-body">
+          <div class="project-tag">Activation Required</div>
+          <h2 style="font-size: 20px; margin-top: 4px;">Pay ₹1 to Start Your Dashboard</h2>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">
+            Complete the ₹1 verification fee below to unlock your Mecca Project workspace.
+          </p>
+
+          <div class="amount-badge">₹1.00</div>
+
+          <div class="qr-box">
+            <img id="upiQrImg" src="" alt="Scan UPI QR to Pay ₹1" />
+          </div>
+
+          <div class="upi-chip" id="upiDisplay">UPI ID: Miij390@okaxis</div>
+
+          <!-- Opens installed UPI apps on mobile -->
+          <a id="upiPayLink" href="#" class="btn-primary">
+            Pay ₹1 via UPI App
+          </a>
+
+          <input 
+            type="text" 
+            id="utrInput" 
+            class="utr-input" 
+            placeholder="Enter 12-digit UPI Ref / UTR No. (Optional)" 
+            maxlength="20"
+          />
+
+          <button class="btn-emerald" onclick="unlockDashboard()">
+            ✓ I Have Paid ₹1 — Open Dashboard
+          </button>
+
+          <button class="btn-secondary" onclick="goBackToStart()">
+            ← Back
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: UNLOCKED ACTIVE DASHBOARD -->
+    <section class="page-view" id="pageDashboard">
+      <div class="card">
+        <div class="card-body">
+          <div class="project-tag" style="color: var(--emerald);">● Dashboard Unlocked</div>
+          <h2 style="font-size: 20px; margin: 4px 0 16px;">Mecca Project Workspace</h2>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <strong>Active</strong>
+              <span>Status</span>
+            </div>
+            <div class="stat-box">
+              <strong id="timerDisplay">00:00</strong>
+              <span>Work Timer</span>
+            </div>
+            <div class="stat-box">
+              <strong>₹1 Paid</strong>
+              <span>Verified</span>
+            </div>
+          </div>
+
+          <div class="task-item">
+            <span>1. Customer Visit & Face-to-Face Log</span>
+            <span class="badge-status">Ready</span>
+          </div>
+          <div class="task-item">
+            <span>2. Package & Document Verification</span>
+            <span class="badge-status">Ready</span>
+          </div>
+          <div class="task-item">
+            <span>3. Daily Work Report Submission</span>
+            <span class="badge-status">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // === CONFIGURE YOUR UPI DETAILS HERE ===
+    const UPI_ID = "Miij390@okaxis";
+    const PAYEE_NAME = "Mecca Project";
+    const AMOUNT = "1.00";
+    // =======================================
+
+    let seconds = 0;
+    let timerInterval = null;
+
+    // Build UPI payment link and QR code on load
+    const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${AMOUNT}&cu=INR&tn=${encodeURIComponent("Dashboard Activation")}`;
+    document.getElementById("upiPayLink").href = upiUrl;
+    document.getElementById("upiDisplay").textContent = `UPI ID: ${UPI_ID}`;
+    document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function goToPaymentPage() {
+      showPage("pagePayment");
+      const pill = document.getElementById("statusPill");
+      pill.textContent = "Step 2: Pay ₹1";
+    }
+
+    function goBackToStart() {
+      showPage("pageStart");
+      document.getElementById("statusPill").textContent = "Step 1 of 2";
+    }
+
+    function unlockDashboard() {
+      showPage("pageDashboard");
+      const pill = document.getElementById("statusPill");
+      pill.textContent = "Active";
+      pill.classList.add("active");
+
+      if (!timerInterval) {
+        timerInterval = setInterval(() => {
+          seconds++;
+          const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const secs = String(seconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>
